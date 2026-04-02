@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Priya ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.ibb.co/7QpKsCX/girl.jpg') center/cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: -1;
+}
+
+/* Lock */
+#lock {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #ff0055;
+    color: white;
+    margin-top: 10px;
+}
+
+/* Main */
+#main {
+    display: none;
+    margin-top: 20vh;
+}
+
+.chat {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    margin: 10px;
+    border-radius: 15px;
+    max-width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh);}
+    100% {transform: translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- LOCK -->
+<div id="lock">
+    <h2>Enter Password 🔒</h2>
+    <input type="password" id="pass">
+    <br>
+    <button onclick="unlock()">Enter</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+    <h1 id="loveText"></h1>
+    <button onclick="start()">Start Love ❤️</button>
+
+    <div id="chatBox"></div>
+    <button onclick="share()">Share 💌</button>
+</div>
+
+<audio id="audio" src="shayari.mp3"></audio>
+
+<script>
+let password = "1234"; // change kar lena
+
+function unlock() {
+    let val = document.getElementById("pass").value;
+    if(val === password){
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("main").style.display = "block";
+    } else {
+        alert("Wrong Password 😒");
+    }
+}
+
+let shayariList = [
+"Priya tum meri zindagi ho ❤️",
+"Priya tum bina sab adhura lagta hai 🥀",
+"Priya tumse hi meri duniya hai 💖",
+"Priya tum meri har khushi ho 😍"
+];
+
+function start(){
+    let audio = document.getElementById("audio");
+    audio.play();
+
+    document.getElementById("loveText").innerHTML = "I Love You PRIYA ❤️";
+
+    let chatBox = document.getElementById("chatBox");
+    chatBox.innerHTML = "";
+
+    shayariList.forEach((msg, i)=>{
+        setTimeout(()=>{
+            let div = document.createElement("div");
+            div.className = "chat";
+            div.innerHTML = msg;
+            chatBox.appendChild(div);
+        }, i * 1500);
+    });
+}
+
+/* Hearts */
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3+2)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),5000);
+},300);
+
+/* Share */
+function share(){
+    let url = window.location.href;
+    window.open("https://wa.me/?text=" + encodeURIComponent(url));
+}
+</script>
+
+</body>
+</html>
